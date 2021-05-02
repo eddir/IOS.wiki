@@ -66,7 +66,7 @@ import рф.пинж.ios.model.prototype.forum.Topic;
 import рф.пинж.ios.repository.Repository;
 import рф.пинж.ios.utils.MainLogger;
 
-public class TopicRepository extends Repository {
+public class TopicRepository extends ModelRepository<Topic> implements IRepository<Topic>  {
 
     public static Topic getFirst() {
         try {
