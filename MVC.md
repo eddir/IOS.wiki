@@ -84,9 +84,14 @@ public class TopicRepository extends Repository {
 Логику работы с данными следует описывать в модели. Например, закрепить преподавателю за дисциплину нужны в модели в отдельном методе. Это могло бы выглядеть вот так:
 
 ```java
-import рф.пинж.ios.model.Model;
 
-class Subject implements Model {
+public class Subject extends Model implements IModel {
+
+    {
+        super.table = "subjects";
+        super.columns = List.of("id", "name", "teacher");
+    }
+
     private int id;
     private String name;
     private Teacher teacher;
@@ -124,3 +129,13 @@ class Subject implements Model {
     }
 }
 ```
+
+В статичном блоке можно расписать название таблицы и перечислить столбцы. Это нужно для работы методов CRUD (Create, Read, Update, Delete). Они описаны в классе Model и работа с ними может выглядеть вот так:
+
+```java
+    Subject subject= new Subject ();
+    subject.setName("math");
+    subject.setTeacher("Popov");
+    (new SubjectRepository()).save(subject);
+```
+
